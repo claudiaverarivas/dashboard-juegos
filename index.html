@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Ejecutivo | Juegos Deportivos Nacionales y Paranacionales</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --surface:#ffffff;
+      --surface-2:#f8fafc;
+      --text:#0f172a;
+      --muted:#475569;
+      --line:#dbe3ee;
+      --blue:#0b5cab;
+      --blue-2:#123b66;
+      --red:#c6283a;
+      --red-soft:#f9e6e9;
+      --blue-soft:#eaf2fb;
+      --shadow:0 16px 38px rgba(15,23,42,.09);
+      --radius:20px;
+      --radius-sm:14px;
+      --max:1380px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Arial,sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#eef3f9 0%, #f8fafc 220px, var(--bg) 100%);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:24px}
+    .hero{
+      background:linear-gradient(135deg, #0b5cab 0%, #103b67 55%, #c6283a 125%);
+      color:#fff;
+      border-radius:28px;
+      padding:32px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before,.hero:after{
+      content:"";position:absolute;border-radius:999px;opacity:.12;pointer-events:none;
+    }
+    .hero:before{width:360px;height:360px;background:#fff;right:-120px;top:-130px}
+    .hero:after{width:220px;height:220px;background:#fff;right:170px;bottom:-90px}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.92}
+    .hero-grid{display:grid;grid-template-columns:1.65fr .9fr;gap:24px;position:relative;z-index:1}
+    .hero h1{margin:10px 0 14px;font-size:clamp(28px,4vw,44px);line-height:1.05}
+    .hero p{margin:0;color:rgba(255,255,255,.9);font-size:15px;line-height:1.6;max-width:900px}
+    .hero-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start}
+    .meta-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter: blur(10px);padding:16px;border-radius:18px}
+    .meta-card .k{font-size:11px;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin-bottom:8px}
+    .meta-card .v{font-size:16px;font-weight:700;line-height:1.35}
+
+    .sticky-nav{
+      position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+      background:rgba(244,247,251,.82);border-bottom:1px solid rgba(15,23,42,.07);
+      margin-top:18px;
+    }
+    .sticky-nav .inner{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;gap:10px;overflow:auto}
+    .pill{
+      white-space:nowrap;padding:10px 14px;border-radius:999px;border:1px solid var(--line);
+      background:#fff;font-size:13px;font-weight:600;color:var(--blue-2);
+      transition:.2s ease;
+    }
+    .pill:hover,.pill.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+    .section{padding:24px 0}
+    .section h2{font-size:28px;line-height:1.1;margin:0 0 10px}
+    .section .lead{font-size:15px;color:var(--muted);line-height:1.65;max-width:1000px;margin:0 0 22px}
+
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .card .label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:10px}
+    .card .big{font-size:30px;font-weight:800;line-height:1;margin-bottom:8px}
+    .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+
+    .grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+    .panel h3{margin:0 0 12px;font-size:20px}
+    .panel p,.panel li{color:var(--muted);font-size:14px;line-height:1.65}
+    .panel ul{margin:8px 0 0 18px;padding:0}
+
+    .doc-structure{display:grid;gap:12px}
+    .structure-row{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:start}
+    .structure-num{background:var(--blue-soft);color:var(--blue-2);border:1px solid #c6d7eb;font-weight:800;border-radius:14px;padding:10px 12px;text-align:center}
+    .structure-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+    .structure-box strong{display:block;margin-bottom:4px}
+    .structure-box span{color:var(--muted);font-size:14px;line-height:1.55}
+
+    .theme-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .chip{padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;color:var(--blue-2);font-weight:600}
+
+    .principle{position:relative;overflow:hidden}
+    .principle:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,var(--blue),var(--red));border-radius:14px 0 0 14px}
+    .principle h4{margin:0 0 8px;font-size:17px;padding-left:10px}
+    .principle p{margin:0;padding-left:10px}
+
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+    .tab-btn{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--blue-2);padding:10px 14px;border-radius:999px;font-weight:700;font-size:13px}
+    .tab-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+    .tab-pane{display:none}
+    .tab-pane.active{display:block}
+
+    .mini-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+    .mini-item{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);font-size:14px;font-weight:600;color:var(--blue-2)}
+
+    .governance{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch}
+    .gov-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+    .gov-card:after{content:"";position:absolute;left:16px;right:16px;top:0;height:4px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,var(--blue),var(--red))}
+    .gov-card h4{margin:10px 0 10px;font-size:16px}
+    .gov-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+    .accordion{display:grid;gap:12px}
+    details{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+    summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;color:var(--blue-2);display:flex;justify-content:space-between;align-items:center}
+    summary::-webkit-details-marker{display:none}
+    details .content{padding:0 18px 18px;color:var(--muted);font-size:14px;line-height:1.7}
+    details[open] summary{border-bottom:1px solid var(--line);background:var(--surface-2)}
+
+    .criterion-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .criterion{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+    .criterion .t{font-weight:800;margin-bottom:8px}
+    .criterion .s{font-size:14px;color:var(--muted);line-height:1.6}
+
+    .two-col-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .list-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+    .list-panel h4{margin:0 0 12px;font-size:17px}
+    .list-panel ol,.list-panel ul{margin:0;padding-left:18px}
+    .list-panel li{margin:0 0 6px;color:var(--muted);line-height:1.55}
+
+    .seat-criteria{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .seat-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+    .seat-item strong{display:block;font-size:15px;margin-bottom:8px}
+    .seat-item span{font-size:14px;color:var(--muted);line-height:1.6}
+
+    .finance-flow{display:grid;grid-template-columns:1.1fr .8fr 1.1fr;gap:14px;align-items:center}
+    .flow-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;min-height:145px;display:flex;flex-direction:column;justify-content:center}
+    .flow-card h4{margin:0 0 8px;font-size:17px}
+    .flow-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+    .arrow{font-size:32px;text-align:center;color:var(--red);font-weight:800}
+
+    .ops-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .ops-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+    .ops-card h4{margin:0 0 8px;font-size:16px}
+    .ops-card p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.6}
+
+    .eval-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;position:relative}
+    .step .n{width:34px;height:34px;border-radius:999px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+    .step h4{margin:0 0 8px;font-size:16px}
+    .step p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+
+    .footer-card{background:linear-gradient(135deg,#fff 0%,#f8fafc 100%);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+    .footer-card h3{margin:0 0 10px;font-size:22px}
+    .footer-card p{margin:0;color:var(--muted);line-height:1.75;font-size:15px}
+
+    .top-btn{position:fixed;right:18px;bottom:18px;background:var(--blue);color:#fff;border:none;border-radius:999px;padding:14px 16px;box-shadow:var(--shadow);font-weight:800;cursor:pointer;display:none}
+    .top-btn.show{display:block}
+
+    @media (max-width:1200px){
+      .cards,.grid-4,.ops-grid,.seat-criteria,.eval-steps{grid-template-columns:repeat(2,1fr)}
+      .governance{grid-template-columns:repeat(3,1fr)}
+      .hero-grid,.grid-2,.finance-flow{grid-template-columns:1fr}
+      .arrow{display:none}
+    }
+    @media (max-width:860px){
+      .cards,.grid-3,.grid-4,.ops-grid,.criterion-grid,.two-col-list,.mini-list,.seat-criteria,.eval-steps,.governance{grid-template-columns:1fr}
+      .hero{padding:24px}
+      .wrap{padding:16px}
+      .sticky-nav .inner{padding:10px 16px}
+      .section h2{font-size:24px}
+      .structure-row{grid-template-columns:62px 1fr}
+      .meta-card .v{font-size:15px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Dashboard ejecutivo interactivo</div>
+          <h1>Marco Estratégico y Criterios Orientadores de los Juegos Deportivos Nacionales y Paranacionales</h1>
+          <p>Visión ejecutiva del documento estratégico elaborado por la División de Política y Gestión Deportiva del Ministerio del Deporte de Chile para 2026. El tablero sintetiza el sentido del instrumento, su arquitectura, principios, objetivos, gobernanza, criterios de diseño, programa deportivo, sede, financiamiento, lineamientos operativos y enfoque de evaluación.</p>
+          <div class="theme-strip">
+            <span class="chip">Política pública</span>
+            <span class="chip">Gobernanza deportiva</span>
+            <span class="chip">Enfoque territorial</span>
+            <span class="chip">Integración olímpica y paralímpica</span>
+            <span class="chip">Proyección al Alto Rendimiento</span>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-card"><div class="k">Tipo de documento</div><div class="v">Marco estratégico y orientador</div></div>
+          <div class="meta-card"><div class="k">Alcance</div><div class="v">Nacional e interregional</div></div>
+          <div class="meta-card"><div class="k">Estructura</div><div class="v">13 capítulos</div></div>
+          <div class="meta-card"><div class="k">Año de referencia</div><div class="v">2026</div></div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <nav class="sticky-nav">
+    <div class="inner">
+      <a class="pill" href="#resumen">Resumen</a>
+      <a class="pill" href="#estructura">Estructura</a>
+      <a class="pill" href="#principios">Principios</a>
+      <a class="pill" href="#objetivos">Objetivos</a>
+      <a class="pill" href="#gobernanza">Gobernanza</a>
+      <a class="pill" href="#disciplinas">Disciplinas</a>
+      <a class="pill" href="#sede">Región sede</a>
+      <a class="pill" href="#financiamiento">Financiamiento</a>
+      <a class="pill" href="#operacion">Operación</a>
+      <a class="pill" href="#evaluacion">Evaluación</a>
+      <a class="pill" href="#cierre">Cierre</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="section" id="resumen">
+      <h2>Lectura ejecutiva inmediata</h2>
+      <p class="lead">El documento posiciona a los Juegos como el megaevento deportivo de mayor alcance del sistema deportivo chileno y como una política pública con proyección de largo plazo. No los define como programa de Alto Rendimiento, pero sí como una plataforma estratégica de competencia, articulación territorial e integración entre deporte olímpico y paralímpico.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="label">Sentido central</div>
+          <div class="big">Megaevento</div>
+          <p>Instancia cúspide del deporte competitivo nacional dentro del Sistema Nacional de Competencias Deportivas.</p>
+        </article>
+        <article class="card">
+          <div class="label">Orientación estratégica</div>
+          <div class="big">Largo plazo</div>
+          <p>El marco busca continuidad, coherencia institucional, sostenibilidad y mejora continua entre ediciones.</p>
+        </article>
+        <article class="card">
+          <div class="label">Arquitectura sustantiva</div>
+          <div class="big">5 principios</div>
+          <p>Integración olímpica/paralímpica, equidad territorial, accesibilidad progresiva, sostenibilidad y coherencia técnica.</p>
+        </article>
+        <article class="card">
+          <div class="label">Implementación</div>
+          <div class="big">Corresponsable</div>
+          <p>Distribuye funciones entre Ministerio del Deporte, IND, COCH, COPACHI, federaciones, Gobiernos Regionales y municipios.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="estructura">
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Arquitectura del documento</h3>
+          <div class="doc-structure">
+            <div class="structure-row"><div class="structure-num">1–3</div><div class="structure-box"><strong>Fundamento y sentido</strong><span>Introducción, marco normativo e institucional y rol estratégico de los Juegos.</span></div></div>
+            <div class="structure-row"><div class="structure-num">4–5</div><div class="structure-box"><strong>Orientación estratégica</strong><span>Principios rectores, objetivo general y objetivos específicos.</span></div></div>
+            <div class="structure-row"><div class="structure-num">6</div><div class="structure-box"><strong>Gobernanza</strong><span>Modelo de articulación institucional y distribución de roles.</span></div></div>
+            <div class="structure-row"><div class="structure-num">7–8</div><div class="structure-box"><strong>Diseño deportivo</strong><span>Criterios para definir disciplinas y estructura del programa deportivo.</span></div></div>
+            <div class="structure-row"><div class="structure-num">9–10</div><div class="structure-box"><strong>Sede y financiamiento</strong><span>Criterios para región sede y modelo de corresponsabilidad territorial.</span></div></div>
+            <div class="structure-row"><div class="structure-num">11–13</div><div class="structure-box"><strong>Ejecución y mejora</strong><span>Lineamientos operativos, evaluación, seguimiento, actualización del marco y consideraciones finales.</span></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Qué mirar primero</h3>
+          <ul>
+            <li><strong>Definición del rol de los Juegos:</strong> política pública estratégica, no solo evento periódico.</li>
+            <li><strong>Integración olímpica y paralímpica:</strong> aparece como principio identitario del modelo.</li>
+            <li><strong>Gobernanza:</strong> el Ministerio conduce estratégicamente y el IND ejecuta operativamente.</li>
+            <li><strong>Programa deportivo:</strong> combina núcleo base, revisión periódica e incorporación abierta.</li>
+            <li><strong>Territorio:</strong> la sede se define por capacidades, compromiso y potencial de legado.</li>
+            <li><strong>Corresponsabilidad financiera:</strong> financiamiento mixto con aportes diferenciados según rol territorial.</li>
+            <li><strong>Calidad del evento:</strong> se resguarda mediante lineamientos operativos mínimos y evaluación integral.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principios">
+      <h2>Principios rectores</h2>
+      <p class="lead">El marco establece cinco principios que orientan decisiones estratégicas, técnicas y operativas. No se presentan como requisitos rígidos, sino como orientaciones para adaptar los Juegos a realidades territoriales y deportivas diversas, manteniendo estándares comunes y visión de largo plazo.</p>
+      <div class="grid-3">
+        <article class="panel principle"><h4>Integración olímpica y paralímpica</h4><p>La realización conjunta de ambos Juegos se plantea como decisión estratégica, valórica e institucional. Busca reconocer igualdad de valor deportivo, respetando particularidades técnicas y organizativas.</p></article>
+        <article class="panel principle"><h4>Equidad territorial</h4><p>Busca asegurar oportunidades reales de participación para todas las regiones y distribuir beneficios deportivos, institucionales y simbólicos a escala nacional.</p></article>
+        <article class="panel principle"><h4>Accesibilidad progresiva</h4><p>Plantea la accesibilidad como proceso de mejora continua en infraestructura, servicios, transporte y comunicación, con especial foco en personas con discapacidad.</p></article>
+        <article class="panel principle"><h4>Sostenibilidad</h4><p>Promueve uso eficiente de recursos, planificación anticipada, articulación de actores y continuidad del evento como política pública.</p></article>
+        <article class="panel principle"><h4>Coherencia técnica</h4><p>Exige que el programa deportivo responda a criterios técnicos claros y no a intereses coyunturales, resguardando calidad competitiva y pertinencia deportiva.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="objetivos">
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Objetivo general</h3>
+          <p>Fortalecer el deporte competitivo nacional mediante la realización de un megaevento multideportivo de alto estándar, que promueva el desarrollo deportivo equitativo de las regiones, la proyección de trayectorias hacia el Alto Rendimiento y la integración efectiva entre el deporte olímpico y paralímpico.</p>
+        </div>
+        <div class="panel">
+          <h3>Objetivos específicos</h3>
+          <div class="mini-list">
+            <div class="mini-item">Fortalecer el deporte competitivo regional y la proyección al Alto Rendimiento</div>
+            <div class="mini-item">Impulsar la integración efectiva entre deporte olímpico y paralímpico</div>
+            <div class="mini-item">Fomentar equidad territorial y descentralización</div>
+            <div class="mini-item">Fortalecer capacidades institucionales y organizativas</div>
+            <div class="mini-item">Promover sostenibilidad y uso eficiente de recursos públicos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gobernanza">
+      <h2>Modelo de gobernanza y articulación institucional</h2>
+      <p class="lead">La lógica del documento distingue con claridad conducción estratégica, ejecución operativa, apoyo técnico del sistema deportivo organizado y corresponsabilidad territorial.</p>
+      <div class="governance">
+        <article class="gov-card"><h4>Ministerio del Deporte</h4><p>Conduce estratégicamente los Juegos: define visión, principios, objetivos, criterios generales y actualización del marco.</p></article>
+        <article class="gov-card"><h4>Instituto Nacional de Deportes</h4><p>Ejecuta operativa, administrativa, financiera y territorialmente el evento y articula direcciones regionales.</p></article>
+        <article class="gov-card"><h4>COCH y COPACHI</h4><p>Aportan articulación técnica, acompañamiento estratégico, recursos humanos especializados y colaboración en evaluación.</p></article>
+        <article class="gov-card"><h4>Federaciones deportivas nacionales</h4><p>Organizan técnicamente las disciplinas, procesos de clasificación y acreditación de condiciones objetivas de desarrollo.</p></article>
+        <article class="gov-card"><h4>Gobiernos Regionales y municipios</h4><p>Asumen roles diferenciados según sean sede o participantes, con corresponsabilidad en financiamiento, logística e infraestructura.</p></article>
+      </div>
+
+      <div class="accordion" style="margin-top:18px">
+        <details open>
+          <summary><span>Claves de lectura institucional</span><span>+</span></summary>
+          <div class="content">El Ministerio no se involucra en la ejecución operativa ni en la gestión técnica directa de las disciplinas. El IND actúa como principal organismo ejecutor y garante operativo del evento. COCH y COPACHI no sustituyen responsabilidades estatales: su aporte es complementario. La participación de las disciplinas depende de condiciones objetivas acreditables por las federaciones. La corresponsabilidad territorial es progresiva y diferenciada según capacidades y rol de cada territorio.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="disciplinas">
+      <h2>Definición de disciplinas y programa deportivo</h2>
+      <p class="lead">La inclusión de disciplinas se sustenta en criterios articulados, con un eje central: su contribución al desarrollo deportivo nacional y a la proyección de trayectorias hacia el Alto Rendimiento.</p>
+
+      <div class="criterion-grid" style="margin-bottom:18px">
+        <div class="criterion"><div class="t">Desarrollo deportivo y proyección al Alto Rendimiento</div><div class="s">Criterio central para justificar presencia de una disciplina en los Juegos.</div></div>
+        <div class="criterion"><div class="t">Desarrollo territorial</div><div class="s">Se evalúa presencia, arraigo regional, clubes y capacidad de representación nacional.</div></div>
+        <div class="criterion"><div class="t">Condiciones organizativas federativas</div><div class="s">Procesos de clasificación, calendarios, jueces, reglamentos y desarrollo territorial efectivo.</div></div>
+        <div class="criterion"><div class="t">Criterios específicos paralímpicos</div><div class="s">Incluyen clasificación funcional, accesibilidad, sostenibilidad organizativa y coherencia con procesos paralímpicos.</div></div>
+        <div class="criterion"><div class="t">Factibilidad logística y presupuestaria</div><div class="s">Permite anticipar riesgos y asegurar estándares de competencia, seguridad y viabilidad del evento.</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tab1">Deportes base 2026</button>
+          <button class="tab-btn" data-tab="tab2">Revisión periódica</button>
+          <button class="tab-btn" data-tab="tab3">Incorporación abierta</button>
+        </div>
+
+        <div id="tab1" class="tab-pane active">
+          <div class="two-col-list">
+            <div class="list-panel">
+              <h4>Deportes olímpicos base</h4>
+              <ol>
+                <li>Atletismo</li>
+                <li>Natación</li>
+                <li>Judo</li>
+                <li>Taekwondo</li>
+                <li>Levantamiento de Pesas</li>
+                <li>Tenis de Mesa</li>
+                <li>Balonmano</li>
+                <li>Básquetbol 5x5</li>
+                <li>Vóleibol Piso</li>
+                <li>Ciclismo Ruta</li>
+              </ol>
+            </div>
+            <div class="list-panel">
+              <h4>Deportes paralímpicos base</h4>
+              <ol>
+                <li>Para atletismo</li>
+                <li>Para natación</li>
+                <li>Para tenis de mesa</li>
+                <li>Para powerlifting</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab2" class="tab-pane">
+          <div class="two-col-list">
+            <div class="list-panel">
+              <h4>Convencionales de referencia</h4>
+              <ul>
+                <li>Karate</li>
+                <li>Gimnasia rítmica</li>
+                <li>Rugby 7</li>
+                <li>Tenis</li>
+                <li>Básquetbol 3x3</li>
+                <li>Ciclismo BMX</li>
+              </ul>
+            </div>
+            <div class="list-panel">
+              <h4>Paralímpicos de referencia</h4>
+              <ul>
+                <li>Goalball</li>
+                <li>Básquetbol en silla de ruedas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab3" class="tab-pane">
+          <div class="list-panel">
+            <h4>Condición para incorporación abierta</h4>
+            <p>El programa puede incorporar deportes asociados a intereses estratégicos del territorio sede o a contextos deportivos específicos del país, siempre que su inclusión se sustente en pertinencia territorial, base deportiva regional significativa, infraestructura disponible y coherencia con los objetivos de los Juegos, además del cumplimiento de estándares técnicos y organizativos mínimos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sede">
+      <h2>Criterios para la selección de la región sede</h2>
+      <p class="lead">La región sede no se selecciona solo por disponer de infraestructura. El marco propone una evaluación integral de capacidades actuales, compromiso institucional y proyección de desarrollo.</p>
+      <div class="seat-criteria">
+        <article class="seat-item"><strong>Infraestructura y accesibilidad</strong><span>Se consideran recintos, estándares mínimos, accesibilidad universal y capacidad de adaptación o habilitación progresiva.</span></article>
+        <article class="seat-item"><strong>Capacidades logísticas</strong><span>Incluye alojamiento, alimentación, transporte, conectividad y servicios de apoyo para una experiencia de calidad.</span></article>
+        <article class="seat-item"><strong>Compromiso institucional</strong><span>Evalúa liderazgo del Gobierno Regional, articulación comunal, equipos técnicos y disposición a aportar recursos.</span></article>
+        <article class="seat-item"><strong>Postulación anticipada</strong><span>Permite proyectar sedes futuras con horizonte mayor de planificación e inversión estratégica.</span></article>
+        <article class="seat-item"><strong>Legado y proyección territorial</strong><span>La sede debe ser capaz de convertir el evento en desarrollo deportivo, articulación institucional y proyección futura.</span></article>
+      </div>
+
+      <div class="accordion" style="margin-top:18px">
+        <details>
+          <summary><span>Modalidad de sedes compartidas</span><span>+</span></summary>
+          <div class="content">Cuando ninguna región cuenta individualmente con todas las capacidades requeridas, el modelo contempla sedes compartidas entre dos regiones articuladas para la organización conjunta, siempre que exista conectividad, capacidad de coordinación institucional y coherencia general del evento.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="financiamiento">
+      <h2>Financiamiento y corresponsabilidad territorial</h2>
+      <p class="lead">El financiamiento se concibe como un esquema mixto, con base nacional, aportes territoriales diferenciados y contribuciones complementarias. La lógica central no es uniformidad, sino corresponsabilidad según rol institucional y territorial.</p>
+      <div class="finance-flow">
+        <div class="flow-card">
+          <h4>Nivel central</h4>
+          <p>Entrega financiamiento base, asegura estándares mínimos y sostiene continuidad del evento.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flow-card">
+          <h4>IND como garante</h4>
+          <p>Administra recursos, licita, contrata, ejecuta, hace seguimiento y resguarda transparencia y control.</p>
+        </div>
+      </div>
+      <div class="finance-flow" style="margin-top:14px">
+        <div class="flow-card">
+          <h4>Región sede</h4>
+          <p>Asume corresponsabilidad directa en organización central, infraestructura, apoyo logístico, recursos humanos y articulación regional.</p>
+        </div>
+        <div class="arrow">↔</div>
+        <div class="flow-card">
+          <h4>Regiones participantes</h4>
+          <p>Financian preparación y participación de sus delegaciones, especialmente traslados interregionales y apoyos logísticos.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h3>Aportes complementarios</h3>
+        <p>El modelo contempla recursos humanos especializados, implementación deportiva y vinculación con actores privados desde el sistema deportivo organizado; aportes de privados o patrocinadores cuando corresponda a la normativa vigente; y otras fuentes públicas articuladas con los objetivos de los Juegos.</p>
+      </div>
+    </section>
+
+    <section class="section" id="operacion">
+      <h2>Lineamientos operativos mínimos</h2>
+      <p class="lead">El documento fija un piso mínimo común para planificación, licitación, contratación y ejecución. La calidad del evento se vincula directamente con condiciones de descanso, alimentación, transporte, recintos, salud, seguridad, accesibilidad y sistemas de información.</p>
+      <div class="ops-grid">
+        <article class="ops-card"><h4>Calendario y bases</h4><p>Requiere definición oportuna, bases claras, procesos de inscripción ordenados y sistemas en línea para gestión y resultados.</p></article>
+        <article class="ops-card"><h4>Alojamiento</h4><p>Se trata como servicio deportivo esencial, con estándares mínimos de habitabilidad, seguridad, accesibilidad y proximidad razonable a recintos.</p></article>
+        <article class="ops-card"><h4>Alimentación e hidratación</h4><p>Debe responder explícitamente a necesidades nutricionales de la competencia deportiva, con cantidad, calidad y oportunidad adecuadas.</p></article>
+        <article class="ops-card"><h4>Transporte</h4><p>Debe ser seguro, oportuno, eficiente y compatible con accesibilidad, calendario y exigencias logísticas del evento.</p></article>
+        <article class="ops-card"><h4>Recintos y apoyos</h4><p>Exige adecuación técnica, seguridad, señalización, áreas médicas, zonas de calentamiento y criterios de accesibilidad.</p></article>
+        <article class="ops-card"><h4>Servicios médicos y seguridad</h4><p>Incluye protocolos de emergencia, atención de urgencias, prevención y sanción del acoso, abuso, discriminación y maltrato.</p></article>
+        <article class="ops-card"><h4>Accesibilidad e inclusión</h4><p>Debe considerar necesidades funcionales específicas por tipo de discapacidad y por disciplina paralímpica, evitando soluciones genéricas.</p></article>
+        <article class="ops-card"><h4>Estándar base</h4><p>Los lineamientos no sustituyen manuales técnicos, pero fijan el piso mínimo que toda edición debe garantizar.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="evaluacion">
+      <h2>Evaluación, seguimiento y mejora continua</h2>
+      <p class="lead">La evaluación se concibe desde una mirada integral y sistémica. El propósito no es punitivo: es generar aprendizaje colaborativo, identificar nudos críticos, reconocer buenas prácticas y orientar decisiones futuras.</p>
+      <div class="eval-steps">
+        <article class="step"><div class="n">1</div><h4>Evaluación de planificación y ejecución</h4><p>Revisa lineamientos estratégicos, coherencia entre planificación y resultados, articulación institucional y capacidad de respuesta ante contingencias.</p></article>
+        <article class="step"><div class="n">2</div><h4>Experiencia de participantes</h4><p>Incorpora retroalimentación de deportistas, cuerpos técnicos y delegaciones sobre organización, logística, accesibilidad y condiciones de competencia.</p></article>
+        <article class="step"><div class="n">3</div><h4>Sistematización de aprendizajes</h4><p>Ordena información para identificar tendencias, ajustar lineamientos, revisar programa deportivo y orientar decisiones nacionales y territoriales.</p></article>
+        <article class="step"><div class="n">4</div><h4>Actualización del marco</h4><p>Permite revisar pertinencia de criterios y lineamientos de forma planificada, resguardando estabilidad y evitando cambios improvisados.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="cierre">
+      <div class="footer-card">
+        <h3>Síntesis ejecutiva final</h3>
+        <p>El documento configura a los Juegos Deportivos Nacionales y Paranacionales como una política pública estratégica con vocación de continuidad, anclada en una gobernanza diferenciada, un programa deportivo técnicamente orientado, una lógica de corresponsabilidad territorial y un estándar operativo mínimo común. La implementación exitosa del marco depende de tres condiciones que el propio texto destaca: periodicidad del evento, planificación anticipada y compromiso concreto de todos los actores involucrados. El marco se concibe, además, como un instrumento vivo, susceptible de actualización en función de los aprendizajes acumulados y de la evolución del sistema deportivo chileno.</p>
+      </div>
+    </section>
+  </main>
+
+  <button class="top-btn" id="topBtn" aria-label="Volver arriba">↑</button>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => {
+      topBtn.classList.toggle('show', window.scrollY > 500);
+      const sections = [...document.querySelectorAll('main .section, header.hero')];
+      const pills = [...document.querySelectorAll('.pill')];
+      let current = '';
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if(rect.top <= 120 && rect.bottom >= 120) current = sec.id;
+      });
+      pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + current));
+    });
+    topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  </script>
+</body>
+</html>
